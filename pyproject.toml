@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "MakeForge"
+version = "1.0.0"
+description = "Small, fast, CLI-first project generator for C++ (CMake) and Rust (Cargo) projects."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Sean Shaffer"}]
+keywords = ["cmake", "cargo", "cli", "generator", "scaffolding"]
+dependencies = []
+
+[project.scripts]
+makeforge = "makeforge.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["makeforge*"]
