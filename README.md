@@ -93,3 +93,10 @@ Reports the MakeForge version and the supported languages.
 ## License
 
 MIT, copyright Sean Shaffer.
+
+## Verify generated projects on Windows
+
+MakeForge does not build projects itself. The Windows CI job builds a generated
+C++ sample in Release with CMake and MSVC, runs its CTest test, and builds and
+tests a generated Rust sample through Cargo. A deliberate version mismatch
+must fail the C++ test even in Release, where C++ assert checks may be disabled.
