@@ -57,6 +57,9 @@ def test_new_cpp_layout(workdir):
     main_cpp = (proj / "src/main.cpp").read_text()
     assert "alpha" in main_cpp
     assert (proj / ".gitignore").read_text() == "build/\n"
+    test_source = (proj / "tests/test_version.cpp").read_text()
+    assert "if (actual !=" in test_source and "return 1;" in test_source
+    assert "#include <cassert>" not in test_source
 
 
 def test_new_cpp_prints_tree(workdir, capsys):

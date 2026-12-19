@@ -78,13 +78,17 @@ inline std::string version() {{
 
 }}  // namespace {crate}
 """
-    test_cpp = f"""#include <cassert>
+    test_cpp = f"""#include <iostream>
 #include <string>
 
 #include <{name}/version.hpp>
 
 int main() {{
-    assert({crate}::version() == std::string("{PROJECT_VERSION}"));
+    const auto actual = {crate}::version();
+    if (actual != std::string("{PROJECT_VERSION}")) {{
+        std::cerr << "Expected {PROJECT_VERSION}, got " << actual << "\\n";
+        return 1;
+    }}
     return 0;
 }}
 """
