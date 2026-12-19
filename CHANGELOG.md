@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-19
+
+### Fixed
+- Generated C++ Release tests still detect version mismatches with assertions disabled.
+- Generated Rust tests import hyphenated crate names correctly.
+- Re-running a release leaves its published archive untouched.
+
+### Verified
+- CMake/CTest Release and Cargo tests run on native Windows CI.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added

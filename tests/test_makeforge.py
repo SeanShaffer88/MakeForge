@@ -219,7 +219,7 @@ def test_check_missing_dir_errors(workdir):
 def test_info(capsys):
     assert cli.main(["info"]) == 0
     out = capsys.readouterr().out
-    assert "1.0.0" in out
+    assert "1.0.1" in out
     assert "cpp" in out
     assert "rust" in out
 
@@ -238,4 +238,4 @@ def test_module_entry_point(workdir):
         capture_output=True, text=True, cwd=workdir, env=env,
     )
     assert proc.returncode == 0
-    assert "1.0.0" in proc.stdout
+    assert "1.0.1" in proc.stdout
